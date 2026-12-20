@@ -1,0 +1,159 @@
+/* Rregullat bazë të dizajnit për të gjitha faqet e aplikacionit. */
+:root {
+    --primary: #0f766e;       /* Ngjyra kryesore e QKMF-së. */
+    --primary-dark: #115e59;  /* Ngjyra e errët për hover dhe theksim. */
+    --ink: #183331;           /* Ngjyra kryesore e tekstit. */
+    --muted: #6b7f7d;         /* Ngjyra e tekstit dytësor. */
+    --line: #e3ecea;          /* Ngjyra e vijave ndarëse. */
+    --surface: #ffffff;       /* Ngjyra e kartelave dhe paneleve. */
+    --background: #f4f8f7;    /* Ngjyra e sfondit të faqes. */
+}
+
+/* Heq hapësirat e parazgjedhura dhe llogarit madhësitë më lehtë. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+/* Kreu dhe navigimi i aplikacionit. */
+.topbar {
+    min-height: 76px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px max(5%, calc((100% - 1180px) / 2));
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.brand-icon {
+    width: 43px; height: 43px; border-radius: 13px;
+    display: grid; place-items: center;
+    color: white; background: var(--primary); font-size: 25px;
+}
+.brand strong { display: block; font-size: 18px; letter-spacing: .5px; }
+.brand small { display: block; color: var(--muted); font-size: 11px; }
+.navigation { display: flex; align-items: center; gap: 8px; }
+.nav-link {
+    text-decoration: none; color: var(--muted);
+    padding: 10px 14px; border-radius: 9px; font-weight: 700; font-size: 14px;
+}
+.nav-link:hover, .nav-link.active { background: #e8f5f2; color: var(--primary-dark); }
+.menu-toggle { display: none; border: 0; background: transparent; font-size: 25px; cursor: pointer; }
+
+/* Përmbajtja qendrore dhe titujt. */
+.container { max-width: 1180px; width: 90%; margin: 34px auto 60px; }
+.page-section { display: block; }
+.hidden { display: none !important; }
+.welcome {
+    background: linear-gradient(120deg, #0f766e, #155e75);
+    color: white; border-radius: 20px; padding: 32px 38px;
+    display: flex; justify-content: space-between; align-items: center;
+    overflow: hidden;
+}
+.welcome h1 { margin: 5px 0 8px; font-size: clamp(27px, 4vw, 38px); }
+.welcome .muted { color: #d7efeb; margin: 0; }
+.eyebrow { color: var(--primary); font-size: 11px; letter-spacing: 1.4px; font-weight: 800; margin: 0 0 7px; }
+.welcome .eyebrow { color: #bce9e2; }
+.welcome-symbol { font-size: 95px; opacity: .22; font-weight: 800; }
+.section-heading { margin: 0 0 22px; }
+.section-heading h1 { margin: 0 0 5px; font-size: 30px; }
+.muted { color: var(--muted); }
+
+/* Kartelat e statistikave në ballinë. */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 22px 0; }
+.stat-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 15px; box-shadow: 0 4px 15px #193d3710;
+}
+.stat-card p { margin: 0 0 3px; color: var(--muted); font-size: 13px; }
+.stat-card strong { font-size: 27px; }
+.stat-icon { width: 45px; height: 45px; display: grid; place-items: center; border-radius: 13px; font-size: 23px; }
+.teal { background: #dff5ef; color: #0f766e; }
+.blue { background: #e5efff; color: #3267bd; }
+.orange { background: #fff0dc; color: #bd741b; }
+.purple { background: #f0e9ff; color: #7952bd; }
+
+/* Panelet, formularët dhe fushat e tyre. */
+.panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 23px; margin-top: 20px;
+    box-shadow: 0 4px 15px #193d3708;
+}
+.panel h2 { margin: 0 0 17px; font-size: 19px; }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 15px; }
+.panel-heading h2 { margin: 0; }
+.panel-heading .eyebrow { margin-bottom: 3px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 700; color: #38514e; }
+input, select {
+    width: 100%; min-height: 43px; padding: 10px 12px;
+    border: 1px solid #d7e3e0; border-radius: 9px;
+    background: white; color: var(--ink); font: inherit; font-size: 14px;
+}
+input:focus, select:focus { outline: 3px solid #0f766e20; border-color: var(--primary); }
+.full-width { grid-column: 1 / -1; }
+.form-action { display: flex; align-items: end; }
+.button {
+    min-height: 43px; border: 0; border-radius: 9px; padding: 10px 17px;
+    font-weight: 700; cursor: pointer; font-size: 14px;
+}
+.primary { background: var(--primary); color: white; }
+.primary:hover { background: var(--primary-dark); }
+.danger { background: #fff0ef; color: #b42318; }
+.danger:hover { background: #ffe0dd; }
+.search-input { max-width: 250px; }
+
+/* Tabelat që shfaqin mjekët, pacientët dhe terminet. */
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 620px; }
+th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--line); font-size: 13px; }
+th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; background: #f8fbfa; }
+td { color: #38514e; }
+.empty-state { text-align: center; color: var(--muted); padding: 25px; }
+.text-link { color: var(--primary); text-decoration: none; font-weight: 700; font-size: 13px; }
+.status { display: inline-block; padding: 5px 9px; border-radius: 20px; background: #e5f6ee; color: #167348; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.notice { color: #80612b; background: #fff8e8; border-radius: 8px; padding: 10px 12px; font-size: 12px; margin: 16px 0 0; }
+.small-button { border: 0; border-radius: 7px; padding: 7px 10px; cursor: pointer; font-weight: 700; }
+.footer { text-align: center; color: var(--muted); padding: 24px; border-top: 1px solid var(--line); font-size: 12px; }
+.toast {
+    position: fixed; right: 22px; bottom: 22px; z-index: 20;
+    background: #183331; color: white; padding: 13px 18px; border-radius: 10px;
+    box-shadow: 0 8px 25px #0002; opacity: 0; transform: translateY(10px);
+    transition: .2s; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Përshtatja e dizajnit për ekrane të vogla. */
+@media (max-width: 850px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+    .topbar { padding: 12px 5%; flex-wrap: wrap; }
+    .menu-toggle { display: block; }
+    .navigation { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+    .navigation.open { display: flex; }
+    .nav-link { padding: 11px; }
+    .container { width: 92%; margin-top: 22px; }
+    .welcome { padding: 25px 22px; }
+    .welcome-symbol { font-size: 65px; }
+    .stats-grid { gap: 10px; }
+    .stat-card { padding: 14px; gap: 9px; }
+    .stat-card strong { font-size: 23px; }
+    .stat-icon { width: 37px; height: 37px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .full-width { grid-column: auto; }
+    .panel { padding: 17px; }
+    .panel-heading { align-items: flex-start; flex-direction: column; }
+    .search-input { max-width: none; }
+}

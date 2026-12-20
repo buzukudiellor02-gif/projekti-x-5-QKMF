@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Dokumenti kryesor i aplikacionit QKMF. -->
+<html lang="sq">
+<head>
+    <!-- Përcakton kodimin që shkronjat shqipe të shfaqen saktë. -->
+    <meta charset="UTF-8">
+
+    <!-- E bën faqen të përshtatet me telefon, tablet dhe kompjuter. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titulli që shfaqet në skedën e shfletuesit. -->
+    <title>QKMF | Menaxhimi i qendrës</title>
+
+    <!-- Lidh HTML me fajllin e dizajnit CSS. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Ikona e faqes (emoji si ikonë e thjeshtë). -->
+    <meta name="theme-color" content="#0f766e">
+</head>
+<body>
+    <!-- Kreu i aplikacionit: emri dhe navigimi. -->
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="QKMF - Ballina">
+            <span class="brand-icon">✚</span>
+            <span><strong>QKMF</strong><small>Menaxhimi i qendrës</small></span>
+        </a>
+
+        <!-- Butoni shfaq menynë në ekrane të vogla. -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Hap menynë" aria-expanded="false">☰</button>
+
+        <!-- Lidhjet e navigimit mes seksioneve të aplikacionit. -->
+        <nav class="navigation" id="navigation" aria-label="Navigimi kryesor">
+            <a class="nav-link active" href="#ballina" data-page="ballina">Ballina</a>
+            <a class="nav-link" href="#mjeket" data-page="mjeket">Mjekët</a>
+            <a class="nav-link" href="#pacientet" data-page="pacientet">Pacientët</a>
+            <a class="nav-link" href="#terminet" data-page="terminet">Terminet</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Seksioni i ballinës dhe statistikat përmbledhëse. -->
+        <section class="page-section" id="ballina">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">SISTEM INFORMATIV</p>
+                    <h1>Mirë se vini në QKMF</h1>
+                    <p class="muted">Menaxho mjekët, pacientët dhe terminet në një vend.</p>
+                </div>
+                <div class="welcome-symbol" aria-hidden="true">✚</div>
+            </div>
+
+            <!-- Kartelat e statistikave plotësohen nga JavaScript. -->
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <span class="stat-icon teal">⚕</span>
+                    <div><p>Gjithsej mjekë</p><strong id="doctorCount">0</strong></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon blue">♙</span>
+                    <div><p>Gjithsej pacientë</p><strong id="patientCount">0</strong></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon orange">▦</span>
+                    <div><p>Gjithsej termine</p><strong id="appointmentCount">0</strong></div>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon purple">✓</span>
+                    <div><p>Termine të ardhshme</p><strong id="upcomingCount">0</strong></div>
+                </article>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div><p class="eyebrow">PËRMBLEDHJE</p><h2>Terminet e fundit</h2></div>
+                    <a class="text-link" href="#terminet" data-page-link="terminet">Shiko të gjitha →</a>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Pacienti</th><th>Mjeku</th><th>Data</th><th>Ora</th><th>Statusi</th></tr></thead>
+                        <tbody id="recentAppointments">
+                            <tr><td colspan="5" class="empty-state">Ende nuk ka termine të regjistruara.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seksioni ku regjistrohen dhe kërkohen mjekët. -->
+        <section class="page-section hidden" id="mjeket">
+            <div class="section-heading">
+                <div><p class="eyebrow">PERSONELI MJEKËSOR</p><h1>Menaxhimi i mjekëve</h1><p class="muted">Shto mjekë dhe shiko listën e personelit.</p></div>
+            </div>
+            <div class="panel">
+                <h2>Regjistro mjek të ri</h2>
+                <form id="doctorForm" class="form-grid">
+                    <label>Emri dhe mbiemri
+                        <input id="doctorName" name="doctorName" type="text" placeholder="p.sh. Arben Krasniqi" required maxlength="80">
+                    </label>
+                    <label>Specializimi
+                        <input id="doctorSpecialty" name="doctorSpecialty" type="text" placeholder="p.sh. Mjekësi familjare" required maxlength="60">
+                    </label>
+                    <label>Numri i telefonit
+                        <input id="doctorPhone" name="doctorPhone" type="tel" placeholder="p.sh. 044 123 456" maxlength="25">
+                    </label>
+                    <div class="form-action"><button class="button primary" type="submit">＋ Shto mjekun</button></div>
+                </form>
+            </div>
+            <div class="panel">
+                <div class="panel-heading"><h2>Lista e mjekëve</h2><input class="search-input" id="doctorSearch" type="search" placeholder="Kërko mjekun..."></div>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Emri dhe mbiemri</th><th>Specializimi</th><th>Telefoni</th><th>Veprimi</th></tr></thead>
+                    <tbody id="doctorsTable"><tr><td colspan="4" class="empty-state">Nuk ka mjekë të regjistruar.</td></tr></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <!-- Seksioni ku regjistrohen dhe kërkohen pacientët. -->
+        <section class="page-section hidden" id="pacientet">
+            <div class="section-heading">
+                <div><p class="eyebrow">EVIDENCA E PACIENTËVE</p><h1>Menaxhimi i pacientëve</h1><p class="muted">Regjistro pacientë dhe menaxho listën e tyre.</p></div>
+            </div>
+            <div class="panel">
+                <h2>Regjistro pacient të ri</h2>
+                <form id="patientForm" class="form-grid">
+                    <label>Emri dhe mbiemri
+                        <input id="patientName" name="patientName" type="text" placeholder="p.sh. Besa Gashi" required maxlength="80">
+                    </label>
+                    <label>Data e lindjes
+                        <input id="patientBirth" name="patientBirth" type="date" required>
+                    </label>
+                    <label>Numri i telefonit
+                        <input id="patientPhone" name="patientPhone" type="tel" placeholder="p.sh. 049 123 456" maxlength="25">
+                    </label>
+                    <div class="form-action"><button class="button primary" type="submit">＋ Regjistro pacientin</button></div>
+                </form>
+            </div>
+            <div class="panel">
+                <div class="panel-heading"><h2>Lista e pacientëve</h2><input class="search-input" id="patientSearch" type="search" placeholder="Kërko pacientin..."></div>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Emri dhe mbiemri</th><th>Data e lindjes</th><th>Telefoni</th><th>Veprimi</th></tr></thead>
+                    <tbody id="patientsTable"><tr><td colspan="4" class="empty-state">Nuk ka pacientë të regjistruar.</td></tr></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <!-- Seksioni ku caktohen dhe menaxhohen terminet mjekësore. -->
+        <section class="page-section hidden" id="terminet">
+            <div class="section-heading">
+                <div><p class="eyebrow">CAKTIMI I KONTROLLAVE</p><h1>Menaxhimi i termineve</h1><p class="muted">Cakto termin duke zgjedhur pacientin, mjekun, datën dhe orën.</p></div>
+            </div>
+            <div class="panel">
+                <h2>Cakto termin të ri</h2>
+                <form id="appointmentForm" class="form-grid">
+                    <label>Pacienti
+                        <select id="appointmentPatient" required><option value="">Zgjedh pacientin</option></select>
+                    </label>
+                    <label>Mjeku
+                        <select id="appointmentDoctor" required><option value="">Zgjedh mjekun</option></select>
+                    </label>
+                    <label>Data
+                        <input id="appointmentDate" type="date" required>
+                    </label>
+                    <label>Ora
+                        <input id="appointmentTime" type="time" required>
+                    </label>
+                    <label class="full-width">Arsyeja e vizitës
+                        <input id="appointmentReason" type="text" placeholder="p.sh. Kontroll i përgjithshëm" maxlength="120">
+                    </label>
+                    <div class="form-action"><button class="button primary" type="submit">＋ Cakto termin</button></div>
+                </form>
+                <p class="notice">Shënim: përdor vetëm të dhëna shembull. Ky projekt është demonstrim shkollor, jo sistem real për të dhëna mjekësore.</p>
+            </div>
+            <div class="panel">
+                <div class="panel-heading"><h2>Lista e termineve</h2><input class="search-input" id="appointmentSearch" type="search" placeholder="Kërko pacient ose mjek..."></div>
+                <div class="table-wrap"><table>
+                    <thead><tr><th>Pacienti</th><th>Mjeku</th><th>Data</th><th>Ora</th><th>Arsyeja</th><th>Statusi</th><th>Veprimi</th></tr></thead>
+                    <tbody id="appointmentsTable"><tr><td colspan="7" class="empty-state">Nuk ka termine të regjistruara.</td></tr></tbody>
+                </table></div>
+            </div>
+        </section>
+
+        <!-- Mesazhet e suksesit ose gabimit shfaqen këtu. -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <!-- Fundi i faqes me informacion për projektin. -->
+    <footer class="footer">© 2026 QKMF · Projekt shkollor për menaxhimin e mjekëve, pacientëve dhe termineve.</footer>
+
+    <!-- Lidh HTML me kodin JavaScript; vendoset në fund që faqja të ngarkohet së pari. -->
+    <script src="js/script.js"></script>
+</body>
+</html>
