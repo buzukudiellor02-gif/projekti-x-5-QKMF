@@ -1,0 +1,27 @@
+
+# Skedarët me konfigurime private
+.env
+.env.local
+
+# Dosjet e varësive
+node_modules/
+vendor/
+
+# Cilësimet e programeve për kodim
+.vscode/
+.idea/
+
+# Skedarët e sistemit operativ
+.DS_Store
+Thumbs.db
+
+# Skedarët e regjistrimeve
+*.log
+
+# Skedarët e përkohshëm
+*.tmp
+
+# Kopjet rezervë të databazës
+*.bak
+*.backup
+
